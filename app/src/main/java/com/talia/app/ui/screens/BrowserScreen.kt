@@ -492,7 +492,7 @@ fun BrowserScreen(
                 } else {
                     key(tabId, rebuildNonce) {
                         AndroidView(
-                            modifier = // Without clipping, a loading page can paint white over the bars around it
+                            // Without clipping, a loading page can paint white over the bars around it
                             modifier = Modifier.fillMaxSize().clipToBounds(),
                             factory = { ctx ->
                                 val wv = BrowserWebViewPool.getOrCreate(tabId, ctx)
