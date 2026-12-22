@@ -12,7 +12,7 @@ data class BrowserShortcut(val id: String, val title: String, val url: String) {
 
     /** The site's own logo (its favicon), as a PNG the image loader can show. */
     val logoUrl: String
-        get() = "https://www.google.com/s2/favicons?domain=$host&sz=128"
+        get() = "https://www.google.com/s2/favicons?domain=${host.removePrefix("web.").removePrefix("m.")}&sz=128"
 }
 
 /** The sites on the browser home screen. */

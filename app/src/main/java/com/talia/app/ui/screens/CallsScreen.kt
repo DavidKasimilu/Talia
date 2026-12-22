@@ -48,7 +48,6 @@ import androidx.compose.material.icons.filled.Message
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Phone
-import androidx.compose.material.icons.filled.Help
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.RocketLaunch
@@ -503,7 +502,7 @@ fun CallsScreen(
             }
         }
 
-        // Phone drawer: Contacts, Settings, Clear call history, Help & feedback
+        // Phone drawer: Contacts, Settings, Clear call history
         if (showPhoneDrawer) {
             Box(
                 modifier = Modifier
@@ -537,17 +536,6 @@ fun CallsScreen(
                 PhoneDrawerItem(Icons.Filled.History, "Clear call history") {
                     showPhoneDrawer = false
                     showClearHistoryDialog = true
-                }
-                PhoneDrawerItem(Icons.Filled.Help, "Help & feedback") {
-                    showPhoneDrawer = false
-                    try {
-                        context.startActivity(
-                            android.content.Intent(
-                                android.content.Intent.ACTION_VIEW,
-                                android.net.Uri.parse("https://support.google.com/phoneapp")
-                            ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-                        )
-                    } catch (_: Exception) {}
                 }
             }
         }

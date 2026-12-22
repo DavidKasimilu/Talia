@@ -99,6 +99,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -491,7 +492,8 @@ fun BrowserScreen(
                 } else {
                     key(tabId, rebuildNonce) {
                         AndroidView(
-                            modifier = Modifier.fillMaxSize(),
+                            modifier = // Without clipping, a loading page can paint white over the bars around it
+                            modifier = Modifier.fillMaxSize().clipToBounds(),
                             factory = { ctx ->
                                 val wv = BrowserWebViewPool.getOrCreate(tabId, ctx)
                                 (wv.parent as? ViewGroup)?.removeView(wv)
