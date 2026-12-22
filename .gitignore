@@ -1,0 +1,19 @@
+*.iml
+.gradle/
+.kotlin/
+.idea/
+local.properties
+.env
+secrets.properties
+build/
+captures/
+.cxx/
+.externalNativeBuild/
+.DS_Store
+
+# Release signing keys must never be committed
+*.jks
+*.p12
+*.keystore
+!debug.keystore
+keystore.properties
